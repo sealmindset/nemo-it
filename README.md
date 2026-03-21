@@ -29,17 +29,13 @@ This skill is **completely standalone** -- it does not require `/make-it` or `/s
 # 1. Install Claude Code (if you haven't already)
 npm install -g @anthropic-ai/claude-code
 
-# 2. Clone this repo
-git clone https://github.com/sealmindset/nemo-it.git
+# 2. Install the skill (one command -- no clone needed)
+curl -fsSL https://raw.githubusercontent.com/sealmindset/nemo-it/main/install.sh | bash
 
-# 3. Install the skill into Claude Code
-cd nemo-it
-bash install.sh
-
-# 4. Go to any project you want to scan
+# 3. Go to any project you want to scan
 cd ~/Documents/GitHub/my-app
 
-# 5. Start Claude Code and run the scan
+# 4. Start Claude Code and run the scan
 claude
 > /nemo-it
 ```
@@ -63,7 +59,17 @@ All other security tools (semgrep, ZAP, Bandit, Trivy, etc.) are auto-installed 
 
 ### Install Steps
 
-#### Option A: Automated Install
+#### Option A: One-Line Install (recommended)
+
+No clone needed. Just run:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/sealmindset/nemo-it/main/install.sh | bash
+```
+
+This downloads the latest release and installs the skill into `~/.claude/`.
+
+#### Option B: Clone and Install
 
 ```bash
 git clone https://github.com/sealmindset/nemo-it.git
@@ -71,7 +77,7 @@ cd nemo-it
 bash install.sh
 ```
 
-#### Option B: Manual Install
+#### Option C: Manual Install
 
 ```bash
 # Clone the repo
@@ -98,10 +104,18 @@ You should see the skill greet you and begin its Preflight checks.
 
 ### Updating
 
+Update from the terminal:
+
 ```bash
-cd ~/.claude/nemo-it-repo   # or wherever you cloned it
+curl -fsSL https://raw.githubusercontent.com/sealmindset/nemo-it/main/install.sh | bash
+```
+
+Or if you have the repo cloned:
+
+```bash
+cd ~/path/to/nemo-it
 git pull
-bash install.sh             # re-copies updated files
+bash install.sh
 ```
 
 ---
